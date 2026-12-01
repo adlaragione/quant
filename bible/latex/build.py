@@ -88,6 +88,8 @@ def postprocess(tex):
                 title = m.group(1)
                 body = body[:m.start()] + body[m.end():]
                 out.append("\\begin{exambox}{%s}" % title + body + "\\end{exambox}")
+            elif "\\textbf{Spiegazione" in body[:200]:
+                out.append("\\begin{expbox}" + body + "\\end{expbox}")
             elif "\\textbf{Solution" in body[:200]:
                 out.append("\\begin{solbox}" + body + "\\end{solbox}")
             else:
