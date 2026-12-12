@@ -90,7 +90,7 @@ def postprocess(tex):
                 out.append("\\begin{exambox}{%s}" % title + body + "\\end{exambox}")
             elif "\\textbf{Spiegazione" in body[:200]:
                 out.append("\\begin{expbox}" + body + "\\end{expbox}")
-            elif "\\textbf{Solution" in body[:200]:
+            elif "\\textbf{Solution" in body[:200] or "\\textbf{Soluzione" in body[:200]:
                 out.append("\\begin{solbox}" + body + "\\end{solbox}")
             else:
                 out.append("\\begin{infobox}" + body + "\\end{infobox}")
