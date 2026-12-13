@@ -5,7 +5,7 @@ import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(HERE)
 CHAPTERS = ["ch00", "ch01", "ch02", "ch03_04", "ch05", "ch07", "ch08", "ch09",
-            "ch10", "ch11", "ch14", "ch15", "ch16", "ch99"]
+            "ch10", "ch11", "ch14", "ch15", "ch16", "ch98", "ch99"]
 
 FIG = lambda name, cap: ("\n```{=latex}\n\\begin{figure}[H]\\centering\\input{figs/%s}"
                          "\\caption{%s}\\end{figure}\n```\n" % (name, cap))
@@ -68,7 +68,7 @@ def preprocess(name, md):
 
 UNICODE = {
     "—": "---", "–": "--", "⇒": r"$\Rightarrow$", "⟺": r"$\Longleftrightarrow$", "⇔": r"$\Leftrightarrow$",
-    "⇐": r"$\Leftarrow$", "∃": r"$\exists$", "∀": r"$\forall$", "∎": r"$\blacksquare$", "✓": r"\checkmark{}",
+    "⇐": r"$\Leftarrow$", "∃": r"$\exists$", "∀": r"$\forall$", "∎": r"$\blacksquare$", "✓": r"\checkmark{}", "✗": r"\ding{55}{}",
     "≈": r"$\approx$", "−": "-", "×": r"$\times$", "…": r"\ldots{}", "ω": r"$\omega$", "Ω": r"$\Omega$",
     "★": r"$\bigstar$", "§": r"\S{}",
 }
