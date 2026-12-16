@@ -5,7 +5,7 @@ import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(HERE)
 CHAPTERS = ["ch00", "ch01", "ch02", "ch03_04", "ch05", "ch07", "ch08", "ch09",
-            "ch10", "ch11", "ch14", "ch15", "ch16", "ch98", "ch99"]
+            "ch10", "ch11", "ch14", "ch15", "ch16", "ch97", "ch98", "ch99"]
 
 FIG = lambda name, cap: ("\n```{=latex}\n\\begin{figure}[H]\\centering\\input{figs/%s}"
                          "\\caption{%s}\\end{figure}\n```\n" % (name, cap))
@@ -112,7 +112,7 @@ def md2tex(name):
     tmp = os.path.join(HERE, "build", name + ".pre.md")
     open(tmp, "w", encoding="utf-8").write(md)
     res = subprocess.run(["pandoc", tmp, "-f", "markdown-yaml_metadata_block-multiline_tables-simple_tables-grid_tables+tex_math_dollars+raw_tex+pipe_tables",
-                          "-t", "latex", "--top-level-division=chapter", "--wrap=preserve"],
+                          "-t", "latex", "--top-level-division=chapter", "--wrap=preserve", "--columns=10"],
                          capture_output=True, text=True)
     if res.returncode:
         sys.exit(res.stderr)
