@@ -4,3 +4,5 @@ bible/latex/*.log
 bible/latex/*.out
 bible/latex/*.toc
 bible/latex/QuantBible.pdf
+bible/latex/CatalogoEsercizi.*
+!bible/latex/CatalogoEsercizi.tex

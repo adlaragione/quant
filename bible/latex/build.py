@@ -129,12 +129,29 @@ def md2tex(name):
 
 def main():
     os.makedirs(os.path.join(HERE, "build"), exist_ok=True)
-    body = "\n".join("\\input{build/%s}" % md2tex(c) for c in CHAPTERS)
+    catalogo = len(sys.argv) > 1 and sys.argv[1] == "catalogo"
+    chapters = ["ch97"] if catalogo else CHAPTERS
+    name = "CatalogoEsercizi" if catalogo else "QuantBible"
+    body = "\n".join("\\input{build/%s}" % md2tex(c) for c in chapters)
     main_tex = open(os.path.join(HERE, "preamble.tex"), encoding="utf-8").read().replace("%%BODY%%", body)
-    open(os.path.join(HERE, "QuantBible.tex"), "w", encoding="utf-8").write(main_tex)
+    if catalogo:
+        a = main_tex.index("\\begin{titlepage}"); b = main_tex.index("\\end{titlepage}") + len("\\end{titlepage}")
+        title = ("\\begin{titlepage}\\centering\\vspace*{4cm}{\\color{chapcol}\\rule{\\textwidth}{1.5pt}}\\\\[0.6cm]"
+                 "{\\Huge\\bfseries\\color{chapcol} Catalogo degli esercizi per tipo\\\\[0.4cm]}"
+                 "{\\Large 20188 Quantitative Finance and Derivatives --- Module 1\\\\[0.2cm]Past exam 2022--2026}\\\\[0.4cm]"
+                 "{\\color{chapcol}\\rule{\\textwidth}{1.5pt}}\\\\[1.5cm]"
+                 "{\\large Tutti i punti degli esercizi dei 13 past exam raggruppati per tipo di domanda,\\\\"
+                 "con ricetta, dati e risultati.\\\\[0.3cm]Le soluzioni complete sono nella Quant Finance Bible.}"
+                 "\\vfill\\end{titlepage}")
+        main_tex = main_tex[:a] + title + main_tex[b:]
+        main_tex = main_tex.replace("\\markboth{How to Use This Bible}{}", "")
+        main_tex = main_tex.replace("\\begin{multicols}{2}\n\\tableofcontents\n\\end{multicols}", "\\renewcommand{\\contentsname}{Indice}\\setcounter{tocdepth}{2}\\tableofcontents")
+        main_tex = main_tex.replace("\\renewcommand{\\cftsecfont}{\\scriptsize}\\renewcommand{\\cftsecpagefont}{\\scriptsize}", "\\renewcommand{\\cftsecfont}{\\small\\bfseries}\\renewcommand{\\cftsecpagefont}{\\small}\\renewcommand{\\cftsubsecfont}{\\small}\\renewcommand{\\cftsubsecpagefont}{\\small}")
+        main_tex = main_tex.replace("\\fancyfoot[R]{\\scriptsize 20188 Quant Finance Bible}", "\\fancyfoot[R]{\\scriptsize 20188 Catalogo esercizi}")
+    open(os.path.join(HERE, name + ".tex"), "w", encoding="utf-8").write(main_tex)
     for _ in range(3):
-        r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "QuantBible.tex"],
-                           cwd=HERE, capture_output=True, text=True)
+        r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", name + ".tex"],
+                           cwd=HERE, capture_output=True, text=True, errors="replace")
         if r.returncode:
             print(r.stdout[-4000:])
             sys.exit("pdflatex failed")
